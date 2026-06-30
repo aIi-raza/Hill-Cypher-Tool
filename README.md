@@ -1,6 +1,6 @@
-# Hill Cypher Encryption Website
+# Hill Cipher Tool
 
-A modern web application for encrypting and decrypting messages using the Hill Cipher algorithm, a polygraphic substitution cipher based on linear algebra.
+A web-based encryption/decryption tool built around the Hill Cipher, a polygraphic substitution cipher from linear algebra. The interface is styled as a chat-style assistant — you type a message, pick Encrypt or Decrypt, and the result appears as a response.
 
 ## 📋 Table of Contents
 
@@ -12,141 +12,128 @@ A modern web application for encrypting and decrypting messages using the Hill C
 - [Project Structure](#project-structure)
 - [Technology Stack](#technology-stack)
 - [How It Works](#how-it-works)
-- [Installation](#installation)
-- [Contributing](#contributing)
+- [Example](#example)
+- [Deployment](#deployment)
 - [License](#license)
 
 ## 📖 Overview
 
-This project provides an interactive web-based interface for the Hill Cipher encryption algorithm. The Hill Cipher is a block cipher that encrypts plaintext in blocks and uses matrix multiplication for encryption and decryption. This tool makes it easy to understand and experiment with this classical cryptographic technique.
+This project provides an interactive web interface for the Hill Cipher encryption algorithm. The Hill Cipher encrypts text in blocks using matrix multiplication, making it a practical way to see linear algebra applied directly to cryptography. The UI presents encryption and decryption as a conversation: each message you send gets a corresponding encrypted or decrypted reply.
 
 ## ✨ Features
 
-- **Encrypt & Decrypt**: Convert plaintext to ciphertext and vice versa using Hill Cipher
-- **Interactive UI**: User-friendly interface for easy encryption/decryption
-- **Real-time Processing**: Instant encryption and decryption results
-- **Educational**: Learn how the Hill Cipher algorithm works with visual feedback
-- **Customizable Keys**: Generate or input your own encryption key matrices
-- **Copy to Clipboard**: Easily copy encrypted or decrypted text
-- **Input Validation**: Automatic validation of input parameters
+- **Encrypt & Decrypt**: Convert plaintext to ciphertext and back, using a fixed 3×3 key matrix
+- **Chat-style interface**: Messages and results appear as a conversation thread, with the input bar pinned to the bottom of the screen
+- **Mode switcher**: Toggle between Encrypt and Decrypt directly from the composer
+- **Automatic padding**: Messages are padded to fit clean 3-letter blocks and unpadded automatically on decryption
+- **Space-preserving**: Original spacing in your message is restored in the output
+- **No dependencies**: Pure HTML, CSS, and JavaScript — nothing to install or build
 
 ## 🔐 Hill Cipher Algorithm
 
 The Hill Cipher is a polygraphic substitution cipher where:
 
-- **Encryption Formula**: C = (P × K) mod 26
-  - C: Ciphertext
-  - P: Plaintext block (as a vector)
+- **Encryption Formula**: C = (K × P) mod 26
+  - C: Ciphertext vector
   - K: Key matrix
-  - mod 26: Operations performed modulo 26 (for 26 letters in the English alphabet)
+  - P: Plaintext block (as a vector)
+  - mod 26: Operations performed modulo 26 (for the 26 letters of the English alphabet)
 
-- **Decryption Formula**: P = (C × K⁻¹) mod 26
+- **Decryption Formula**: P = (K⁻¹ × C) mod 26
   - Requires computing the modular inverse of the key matrix
 
-### Characteristics:
+### Characteristics
 
-- Block-based encryption (typically 2×2 or 3×3 matrices)
-- Requires the key matrix to be invertible (determinant ≠ 0 mod 26)
-- Provides better security than simple substitution ciphers
-- Vulnerable to known plaintext attacks
+- Block-based encryption (this project uses a 3×3 matrix)
+- Requires the key matrix to be invertible mod 26 (its determinant must be coprime with 26)
+- Provides stronger diffusion than simple substitution ciphers
+- Vulnerable to known-plaintext attacks, so it's a teaching tool, not a security tool
 
 ## 🚀 Getting Started
 
 ### Installation
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/SE-Muhammad-Shamoil/Hill-Cypher-Encryption-Website.git
-   cd Hill-Cypher-Encryption-Website
-   ```
+```bash
+git clone https://github.com/aIi-raza/Hill-Cypher-Tool.git
+cd Hill-Cypher-Tool
+```
 
-2. **Open the application**:
-   - Open `index.html` in your web browser
-   - No additional dependencies or installation required!
+No build step or dependencies — just open `index.html` in a browser.
 
-### Usage
+## 🖱 Usage
 
-1. **Input Your Text**: Enter the plaintext you want to encrypt or ciphertext to decrypt
-2. **Set Key Matrix**: Input your 2×2 or 3×3 key matrix values
-3. **Encrypt/Decrypt**: Click the respective button to process your text
-4. **View Results**: See the encrypted/decrypted output
-5. **Copy Results**: Use the copy button to easily save the output
+1. Type your message into the input bar at the bottom of the screen.
+2. Pick **Encrypt** or **Decrypt** from the mode dropdown next to the input.
+3. Press Enter (or tap the send button).
+4. Your message appears as a sent prompt, and the result appears below it as a response.
 
 ## 📁 Project Structure
 
 ```
-Hill-Cypher-Encryption-Website/
-├── index.html          # Main HTML structure
-├── style.css          # Styling and UI components
-├── script.js          # Encryption/decryption logic
-├── README.md          # Documentation (this file)
-└── assets/            # Optional images and icons
+Hill-Cypher-Tool/
+├── index.html      # Page structure and composer/thread markup
+├── style.css        # All styling — colors, layout, chat UI
+├── script.js        # Hill cipher math + UI wiring
+├── logo.svg          # Brand mark shown on the landing screen
+├── favicon.svg        # Browser tab icon
+└── README.md           # Documentation (this file)
 ```
 
 ## 🛠 Technology Stack
 
-- **Frontend**: HTML, CSS, JavaScript
-- **Algorithm**: Linear algebra-based Hill Cipher implementation
-- **Browser Compatibility**: Works on all modern browsers (Chrome, Firefox, Safari, Edge)
+- **Frontend**: HTML, CSS, vanilla JavaScript
+- **Algorithm**: Linear algebra-based Hill Cipher implementation (3×3 matrix, mod 26 arithmetic)
+- **Browser Compatibility**: Modern browsers (Chrome, Firefox, Safari, Edge)
+- **Deployment**: Static site — deployable as-is on Vercel, Netlify, GitHub Pages, etc.
 
 ## 🔄 How It Works
 
-### Encryption Process:
-1. Convert plaintext to numbers (A=0, B=1, ..., Z=25)
-2. Split text into blocks (matching key matrix size)
-3. Multiply each block by the key matrix
-4. Apply modulo 26 to results
-5. Convert back to letters
+### Encryption Process
+1. Clean the input to uppercase letters and spaces only.
+2. Split the letters (excluding spaces) into 3-letter blocks, padding the final block with `X` if needed.
+3. Convert each block to numbers (A=0 … Z=25) and multiply by the key matrix.
+4. Apply modulo 26 to the result and convert back to letters.
+5. Reinsert the original spacing and append a digit marking how much padding was added.
 
-### Decryption Process:
-1. Convert ciphertext to numbers
-2. Calculate the modular inverse of the key matrix
-3. Multiply ciphertext blocks by the inverse matrix
-4. Apply modulo 26 to results
-5. Convert back to letters
+### Decryption Process
+1. Read the trailing digit to know how many padding characters to strip.
+2. Compute the modular inverse of the key matrix mod 26.
+3. Split the ciphertext into 3-letter blocks and multiply each by the inverse matrix.
+4. Apply modulo 26, convert back to letters, restore spacing, and trim the padding.
 
 ## 📝 Example
 
-**Plaintext**: "HELLO"  
-**Key Matrix** (2×2):
+**Plaintext**: `HELLO`
+
+**Key Matrix** (3×3, fixed in `script.js`):
 ```
-[17  8]
-[3  19]
+[ 6 24  1]
+[13 16 10]
+[20 17 15]
 ```
 
-**Ciphertext**: (result of encryption process)
+**Encrypted output**: result is shown directly in the chat thread after submitting in Encrypt mode.
 
-## ⚙️ Technical Details
+## 🚢 Deployment
 
-- **Language Composition**: 64.6% JavaScript, 35.4% HTML, CSS
-- **Block Size**: Configurable (default 2×2 matrix)
-- **Character Set**: English alphabet (A-Z)
-- **Modulus**: 26 (for English letters)
+This is a static site with no build step, so it deploys directly as-is:
 
-## 🤝 Contributing
+- **Vercel**: import the repo (or run `vercel` from the project root) — no config needed.
+- **GitHub Pages**: enable Pages on the `main` branch, root folder.
+- **Netlify**: drag-and-drop the folder, or connect the repo with build command left empty.
 
-Contributions are welcome! To contribute:
+## ⚠️ Disclaimer
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/improvement`)
-3. Make your changes
-4. Commit your changes (`git commit -m 'Add improvement'`)
-5. Push to the branch (`git push origin feature/improvement`)
-6. Open a Pull Request
+This implementation is for **educational purposes only**. The Hill Cipher is a classical cipher and is not secure for protecting sensitive information. For real-world security needs, use modern cryptographic standards like AES.
 
 ## 📚 Learning Resources
 
 - [Hill Cipher on Wikipedia](https://en.wikipedia.org/wiki/Hill_cipher)
-- Linear Algebra basics for cryptography
-- Modular arithmetic concepts
+- Linear algebra basics: matrix multiplication, determinants, modular inverses
 
-## ⚠️ Disclaimer
+## 📧 Contact
 
-This implementation is for **educational purposes only**. The Hill Cipher is a classical cipher and is not secure for protecting sensitive information in production environments. For real-world security needs, use modern cryptographic standards like AES.
-
-## 📧 Contact & Support
-
-For questions or issues, please open a GitHub issue or contact the project maintainer.
+For questions or issues, open a GitHub issue on this repository.
 
 ---
 
